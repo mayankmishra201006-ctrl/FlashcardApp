@@ -7,7 +7,6 @@ const flashcards = [
 ];
 
 let currentIndex = 0;
-// This controls whether answer is shown. It persists across Next/Prev.
 let isAnswerVisible = false;
 
 const questionEl = document.getElementById("question");
@@ -17,11 +16,9 @@ const nextBtn = document.getElementById("nextBtn");
 const prevBtn = document.getElementById("prevBtn");
 
 function loadCard() {
-  // Set text for current card
   questionEl.textContent = flashcards[currentIndex].question;
   answerEl.textContent = flashcards[currentIndex].answer;
 
-  // Show or hide the answer based on isAnswerVisible (persisted state)
   if (isAnswerVisible) {
     answerEl.style.display = "block";
     showBtn.textContent = "Hide Answer";
@@ -29,37 +26,29 @@ function loadCard() {
     answerEl.style.display = "none";
     showBtn.textContent = "Show Answer";
   }
-
-  // Optional: disable prev/next at edges (keeps UI nicer)
-  prevBtn.disabled = (currentIndex === 0);
-  nextBtn.disabled = (currentIndex === flashcards.length - 1);
 }
 
 showBtn.addEventListener("click", () => {
-  // toggle visibility and button text
   isAnswerVisible = !isAnswerVisible;
-  if (isAnswerVisible) {
-    answerEl.style.display = "block";
-    showBtn.textContent = "Hide Answer";
-  } else {
-    answerEl.style.display = "none";
-    showBtn.textContent = "Show Answer";
-  }
+  loadCard();
 });
 
 nextBtn.addEventListener("click", () => {
   if (currentIndex < flashcards.length - 1) {
     currentIndex++;
-    loadCard();
+  } else {
+    currentIndex = 0;
   }
+  loadCard();
 });
 
 prevBtn.addEventListener("click", () => {
   if (currentIndex > 0) {
     currentIndex--;
-    loadCard();
+  } else {
+    currentIndex = flashcards.length - 1;
   }
+  loadCard();
 });
 
-// initial render
 loadCard();
